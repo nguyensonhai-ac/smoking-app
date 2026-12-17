@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Smoking Counter</title>
+<meta name="theme-color" content="#111418">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #111418; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #111418; }
+  #splash { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #8b949e; font-size: 14px; text-align: center; padding: 24px; }
+  #splash img { width: 72px; height: 72px; border-radius: 16px; }
+  #splash a { color: #111418; font-weight: 600; }
+  #fallback[hidden] { display: none; }
+  @media (prefers-color-scheme: dark) { html, body, iframe { background: #0f1419; } #splash { color: #93a1ae; } #splash a { color: #4cb6d4; } }
+</style>
+</head>
+<body>
+<div id="splash">
+  <img src="icon-192.png" alt="">
+  <div>Đang mở Smoking Counter…</div>
+  <div id="fallback" hidden>Nếu trang không hiện, hãy <a id="direct" href="#" target="_blank" rel="noopener">mở trực tiếp</a>.</div>
+</div>
+<iframe id="app" title="Smoking Counter" allow="clipboard-write"></iframe>
+<script>
+  const APP_URL = "https://script.google.com/macros/s/AKfycbzbhbFDNKRTzLA2TsJBZ79lKGnNohoPchPsX2PE5D6SCbrXZExtylKOq5X3ZNSSCG6ZZQ/exec";
+  document.getElementById("direct").href = APP_URL;
+  document.getElementById("app").src = APP_URL;
+  setTimeout(() => { document.getElementById("fallback").hidden = false; }, 8000);
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+</script>
+</body>
+</html>
